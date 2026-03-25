@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Przewujaj</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header><h1>Testuje gitta</h1></header>
+    <main>
+        <section class="image_block"></section>
+        <div><button id="prev" type="button"><</button><span id="table_images"><img src="1.jpg"></span><button type="button" id="next">></button></div>
+       
+    </main>
+    <footer>
+        <p>Zrobiłem to po to by destować domene gitta</p>
+    </footer>
+    <script>
+        const next = document.getElementById("next");
+        const prev = document.getElementById("prev");
+
+        let images = ['1.jpg','2.jpg','3.jpg','4.jpg','5.jpg','6.jpg','7.jpg'];
+        let index = 0;
+
+        next.addEventListener("click",function(){
+            index++
+            if (index >= images.length){
+                index = 0;
+            }
+            
+             
+            document.getElementById("table_images").innerHTML="<img src=" + images[index] + ">";
+            
+            
+        });
+        prev.addEventListener("click",function(){
+            index--;
+            if(index < 0){
+                index = images.length - 1;
+            }
+             document.getElementById("table_images").innerHTML="<img src=" + images[index] + ">";
+        });
+    </script>
+</body>
+</html>
